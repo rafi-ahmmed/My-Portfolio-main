@@ -1,7 +1,7 @@
 'use client';
 import Image from 'next/image';
 import myImg from '@/public/squire.jpg';
-import myImg2 from '@/public/bg-gray.jpg';
+import myImg2 from '@/public/edited.jpeg';
 import { Download, FolderKanban } from 'lucide-react';
 import AnimatedIntro from './AnimatedIntro';
 import SocialLinks from '@/components/common/SocialLinks';
@@ -20,10 +20,10 @@ export default function Home() {
                   <div className="absolute w-66 h-66 md:w-105 md:h-105 bg-slate-900/70 rounded-full translate-x-10 opacity-50 hidden md:hidden lg:block"></div>
 
                   {/* Image Container */}
-                  <div className="relative z-10 w-70 h-70 md:w-105 md:h-105 rounded-full overflow-hidden border-10 md:border-15 border-slate-800 shadow-2xl">
+                  <div className="relative z-10 w-70 h-70 md:w-105 md:h-105 rounded-full overflow-hidden border-8 md:border-15 border-slate-800 shadow-2xl">
                      <Image
                         // src={theme === 'light' ? myImg2 : myImg}
-                        src={myImg}
+                        src={myImg2}
                         alt="Profile Picture"
                         fill
                         placeholder="blur"
@@ -35,27 +35,29 @@ export default function Home() {
 
                {/* Text Content */}
                <div className="flex-1 text-center md:text-left ">
-                  <span className="text-amber-500 font-semibold tracking-widest uppercase text-sm">
-                     Hello, Welcome
+                  <span className="inline-block text-amber-500 font-semibold tracking-widest  text-md md:text-md bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/20 mb-4">
+                     Hi I&apos;am
                   </span>
-                  <AnimatedIntro />
-                  <p className="text-muted text-lg md:text-lg leading-relaxed mb-7 max-w-xl">
-                     I am a passionate MERN Stack Developer specializing in
-                     building modern web applications with MongoDB, Express.js,
-                     React and Node.js and I also use Next.js to enhance
-                     performance, SEO, and user experience. I enjoy creating
-                     clean, user-friendly interfaces that solve real-world
-                     problems.
+
+                  
+                  <h1 className="text-4xl md:text-5xl lg:text-5xl font-extrabold text-slate-100 tracking-tight mb-4">
+                     Rafi <span className="text-amber-500">Ahmmed</span>
+                  </h1>
+
+                 
+                  <div className="text-xl md:text-2xl font-bold text-slate-300 mb-5">
+                     <AnimatedIntro />
+                  </div>
+
+                  <p className="text-slate-400 text-base md:text-lg leading-relaxed mb-8 max-w-xl">
+                     I&apos;m passionate about creating clean and user-friendly
+                     digital experiences. I enjoy continuously learning, solving
+                     real-world problems, and building scalable, meaningful
+                     applications with attention to detail.
                   </p>
 
                   {/* Action Buttons */}
                   <div className="flex flex-wrap justify-center md:justify-start gap-4 mt-8">
-                     {/* Contact Us - Primary Style
-                  <Button className="bg-amber-500 hover:bg-amber-600 text-slate-950 px-6 py-6 rounded-xl font-bold text-lg shadow-lg shadow-amber-500/10 transition-all active:scale-95 gap-2">
-                     <Mail className="w-5 h-5" />
-                     Contact us
-                  </Button> */}
-
                      {/* Download CV - Outline Style */}
                      <Button
                         variant="outline"

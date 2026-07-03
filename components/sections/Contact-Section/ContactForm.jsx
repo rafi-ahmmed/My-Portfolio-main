@@ -23,6 +23,11 @@ const ContactForm = () => {
                placeholder="Your Email"
                className="bg-slate-950 border border-slate-800 text-white rounded-xl px-4 py-3 focus:outline-none focus:border-amber-500/50 transition-colors w-full"
             />
+            <input
+               type="tel"
+               placeholder="Phone / Whatsapp Number"
+               className="bg-slate-950 border border-slate-800 text-white rounded-xl px-4 py-3 focus:outline-none focus:border-amber-500/50 transition-colors w-full"
+            />
 
             <textarea
                placeholder="Your Message"

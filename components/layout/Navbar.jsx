@@ -14,14 +14,14 @@ import useValidUser from '@/hooks/useValidUser';
 
 export default function Navbar() {
    const pathname = usePathname();
-   console.log(pathname);
+   // console.log(pathname);
    const { admin } = useValidUser();
-   console.log('admin', admin);
+   // console.log('admin', admin);
    return (
       <nav className="bg-background/80 backdrop-blur-md border-b border-slate-300 dark:border-slate-800 w-full">
          <div className="container mx-auto px-4 py-4 flex items-center justify-between">
             <Link href="/" className="text-xl font-semibold text-foreground">
-               Port<span className="text-amber-500">folio.</span>
+               Rafi<span className="text-amber-500"> Ahmmed.</span>
             </Link>
 
             <div className="hidden md:flex items-center gap-6 text-muted-foreground">
@@ -42,6 +42,12 @@ export default function Navbar() {
                   className="hover:text-foreground transition-colors"
                >
                   Skills
+               </Link>
+               <Link
+                  href="#education"
+                  className="hover:text-foreground transition-colors"
+               >
+                  Education
                </Link>
                <Link
                   href="#projects"
@@ -104,6 +110,12 @@ export default function Navbar() {
                         className="focus:bg-amber-500/10"
                      >
                         <Link href="#skills">Skills</Link>
+                     </DropdownMenuItem>
+                     <DropdownMenuItem
+                        asChild
+                        className="focus:bg-amber-500/10"
+                     >
+                        <Link href="#education">Education</Link>
                      </DropdownMenuItem>
                      <DropdownMenuItem
                         asChild

@@ -117,11 +117,11 @@ export default function Skills() {
                   </div>
 
                   {/* justify-center class-ti ekhane add kora hoyeche */}
-                  <div className="grid grid-cols-3 gap-3 w-full justify-center">
+                  <div className="grid grid-cols-3 md:grid-cols-2 lg:grid-cols-3 gap-3 w-full justify-center">
                      {group.skills.map((skill, idx) => (
                         <div
                            key={idx}
-                           className="bg-gray-800/40 border border-slate-800/50 p-2 rounded-xl flex flex-col items-center justify-center gap-2 hover:bg-slate-800 transition-all group"
+                           className="bg-gray-800/30 border border-slate-800/50 p-2 rounded-xl flex flex-col items-center justify-center gap-2 hover:bg-slate-800 transition-all group"
                         >
                            <div className="w-10 h-10 flex items-center justify-center relative">
                               {skill.url ? (
@@ -136,7 +136,7 @@ export default function Skills() {
                                  <div className="w-8 h-8 bg-slate-700 rounded animate-pulse"></div>
                               )}
                            </div>
-                           <span className="text-[10px] md:text-[13px] text-slate-400 font-medium text-center group-hover:text-white transition-colors">
+                           <span className="text-[10px] md:text-[13px] text-muted font-medium text-center group-hover:text-white transition-colors">
                               {skill.name}
                            </span>
                         </div>

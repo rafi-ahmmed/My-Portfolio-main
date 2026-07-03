@@ -1,43 +1,84 @@
 [
    {
       "id": 1,
-      "title": "Digital Wallet",
-      "description": "High-performance Full Stack digital wallet built with React/TypeScript, featuring secure operations and a sleek UI.",
-      "image": "https://i.ibb.co.com/rRzbt9DW/mustang-4250-1024x576.jpg",
+      "title": "ParcelPro",
+      "description": "ParcelPro is a modern Parcel Management System built with the MERN stack, designed to make parcel booking, delivery assignment, and parcel tracking smooth and efficient.",
+      "image": "https://i.ibb.co.com/ymD3r0fM/Screenshot-From-2026-07-03-12-34-23.png",
       "type": "Full Stack Project",
       "tags": [
          "React.js",
-         "TailwindCSS",
-         "TypeScript",
+         "React Router v6",
+         "Tailwind CSS",
          "Shadcn UI",
+         "daisy UI",
+         "TanStack Query",
+         "Stripe Payment",
          "MongoDB",
-         "Mongoose",
+         "Node.js",
          "Express.js"
       ],
-      "clientLink": "#",
+      "features": [
+         "Parcel booking system with automatic price calculation.",
+         "Track parcels by status: Pending, On the Way, Delivered, Cancelled",
+         "Role-based dashboards: Admin, DeliveryMen, User",
+         "Real-time statistics: Total parcels booked, delivered, and registered users",
+         "Login & Registration with Firebase + optional social login",
+         "Stripe payment integration for parcel checkout"
+      ],
+      "challenges": "Another challenge was keeping the UI synchronized after CRUD operations. Since the application relies heavily on real-time data, I used TanStack Query's cache invalidation to automatically refresh the relevant data without requiring a full page reload.",
+      "futurePlans": "Plan to integrate a secure multi-factor authentication (MFA) system and build an automated monthly expense analytics chart using Recharts.",
+      "clientLink": "https://github.com/rafi-ahmmed/ParcelPro-Client",
       "serverLink": "#",
-      "liveLink": "#"
+      "liveLink": "https://parcel-pro-theta.vercel.app/"
    },
    {
       "id": 2,
-      "title": "LivingNest",
-      "description": "A room rental platform featuring user authentication and separate dashboards for users, members, and admins.",
-      "image": "https://i.ibb.co.com/rRzbt9DW/mustang-4250-1024x576.jpg",
+      "title": "QueryNest",
+      "description": "A modern Product Recommendation platform that helps users share product-related queries, discover alternative recommendations, and make informed purchasing decisions.",
+      "image": "https://i.ibb.co.com/M5Rcpmfx/Screenshot-From-2026-07-03-12-41-35.png",
       "type": "Full Stack Project",
-      "tags": ["React.js", "TailwindCSS", "Firebase", "MongoDB", "Express.js"],
-      "clientLink": "#",
+      "tags": [
+         "React.js",
+         "React Router v6",
+         "TailwindCSS",
+         "daisy UI",
+         "Firebase",
+         "MongoDB",
+         "Express.js"
+      ],
+      "features": [
+         "Product Query & Recommendation System",
+         "JWT & Firebase Authentication",
+         "Search & Filter Functionality",
+         "Real-Time CRUD Operations",
+         "Fully Responsive Design"
+      ],
+      "challenges": "Since it was one of my first full-stack projects, implementing JWT authentication and protecting private routes was challenging. I had to understand how tokens are generated, stored, verified, and how to secure API endpoints.",
+      "futurePlans": "In the future, I plan to enhance this platform by introducing features such as real-time notifications, a rating and voting system for recommendations, and advanced search and filtering options. I also aim to improve user profiles with activity history and personalized insights while optimizing the application's performance and scalability.",
+      "clientLink": "https://github.com/rafi-ahmmed/QueryNest-Client",
       "serverLink": "#",
-      "liveLink": "#"
+      "liveLink": "https://query-nest-client.vercel.app/"
    },
    {
       "id": 3,
-      "title": "CarePoint",
-      "description": "CarePoint is a scalable platform for volunteer management, built with React, TailwindCSS, Firebase, Express, and MongoDB!",
-      "image": "https://i.ibb.co.com/rRzbt9DW/mustang-4250-1024x576.jpg",
-      "type": "Fullstack Website",
-      "tags": ["React", "Node.js", "Express", "MongoDB"],
-      "clientLink": "#",
+      "title": "PlantNet",
+      "description": "AppNexus is a clean and responsive client-side web application designed for browsing and managing app data. Built as a part of a frontend, it allows users to explore a collection of apps, search in real-time, and simulate an installation experience using local storage.",
+      "image": "https://i.ibb.co.com/BVVPNNpK/Screenshot-From-2026-07-03-13-02-31.png",
+      "type": "Frontend",
+      "tags": ["React","React Router v6", "TailwindCSS","daisy UI","React Toastify"],
+      "features": [
+         "Real-Time Search & Filtering",
+         "Dynamic Sorting in both ascending and descending order",
+         "Simulate app installation and manage installed apps using browser local storage",
+         "Seamless navigation with React Router and active route highlighting",
+         "Recharts: For visualizing app review data through interactive charts",
+         "Fully Responsive Design for desktop, tablet, and mobile devices"
+      ],
+      "challenges": "The biggest challenge was implementing the real-time search and managing installed app data with local storage. Since it was one of my early React projects, understanding state management, data filtering, and browser storage took time.",
+      "futurePlans": "In the future, I plan to expand AppNexus by adding backend integration, user authentication, personalized recommendations, and advanced search and filtering. I also aim to improve performance, accessibility, and overall user experience while making the platform more scalable and feature-rich.",
+      "clientLink": "https://github.com/rafi-ahmmed/AppNexus/tree/main",
       "serverLink": "#",
-      "liveLink": "#"
+      "liveLink": "https://app-nexus-sable.vercel.app/"
    }
+   
 ]

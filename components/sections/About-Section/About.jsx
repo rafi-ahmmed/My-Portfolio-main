@@ -18,31 +18,22 @@ export default function About() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                {/* Left Side: Text Content */}
                <div className="space-y-6">
-                  <h3 className="text-2xl md:text-3xl font-semibold text-slate-800 dark:text-white">
-                     I am a{' '}
-                     <span className="text-amber-500">
-                        MERN Stack Developer
-                     </span>{' '}
-                     dedicated to crafting modern web applications.
-                  </h3>
-
-                  <p className="text-muted text-lg leading-relaxed">
-                     I am a MERN Stack Developer dedicated to crafting modern,
-                     scalable web applications.
-                  </p>
-
-                  <p className="text-muted text-lg leading-relaxed mt-4">
-                     I enjoy exploring new technologies and continuously
-                     learning better ways to build applications. I love creating
-                     projects from scratch and solving real-world problems
-                     through clean, efficient, and user-focused solutions.
-                  </p>
-
-                  <p className="text-muted text-lg leading-relaxed mt-4">
-                     Currently, I am pursuing a Diploma in Computer Science and
-                     Technology, where I am strengthening my technical
-                     foundation through both academic learning and hands-on
-                     projects.
+                  <p className="text-muted text-base md:text-lg leading-relaxed mb-8 max-w-2xl text-justify md:text-left">
+                     Hi there! I'm{' '}
+                     <strong className="font-semibold text-white">
+                        Rafi Ahmmed
+                     </strong>
+                     , a Full Stack Developer specializing in the{' '}
+                     <strong className="font-semibold text-white">
+                        MERN Stack, Next.js, Prisma, and PostgreSQL
+                     </strong>
+                     . My journey in programming began with a curiosity to learn
+                     how things work on the web, and it has grown into a passion
+                     for building modern, scalable web applications that are
+                     reliable and user-friendly. I enjoy solving real-world
+                     problems, continuously learning new technologies, and
+                     creating meaningful digital experiences with attention to
+                     detail.
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
@@ -52,7 +43,9 @@ export default function About() {
                            <BookOpen size={24} />
                         </div>
                         <div>
-                           <h4 className="text-white font-bold">Education</h4>
+                           <h4 className="text-white font-bold mb-1">
+                              Education
+                           </h4>
                            <p className="text-slate-500 text-sm">
                               Diploma in Computer Science & Technology
                            </p>
@@ -65,9 +58,11 @@ export default function About() {
                            <Heart size={24} />
                         </div>
                         <div>
-                           <h4 className="text-white font-bold">Passion</h4>
+                           <h4 className="text-white font-bold mb-1">
+                              Hobbies
+                           </h4>
                            <p className="text-slate-500 text-sm">
-                              Building Interactive & User-Centric Apps
+                              Traveling, Bike riding
                            </p>
                         </div>
                      </div>

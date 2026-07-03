@@ -8,7 +8,6 @@ const AboutVisuals = () => {
          {/* Background Glow */}
          <div className="absolute -inset-4 bg-amber-500/5 dark:bg-amber-500/10 blur-3xl rounded-full"></div>
 
-        
          <div className="relative grid grid-cols-2 gap-6 items-stretch">
             {/* Left Box */}
             <motion.div
@@ -23,10 +22,10 @@ const AboutVisuals = () => {
             >
                <Code className="text-amber-500 mb-2" size={32} />
                <span className="text-2xl md:text-3xl font-bold text-white">
-                  MERN
+                  Reliable
                </span>
                <span className="text-slate-500 text-sm uppercase tracking-widest font-semibold">
-                  Specialist
+                  Development
                </span>
             </motion.div>
 
@@ -43,7 +42,7 @@ const AboutVisuals = () => {
             >
                <Laptop className="text-amber-500 mb-2" size={32} />
                <span className="text-2xl md:text-3xl font-bold text-white">
-                  Modern
+                  Scalable
                </span>
                <span className="text-slate-500 text-sm uppercase tracking-widest font-semibold">
                   Solutions

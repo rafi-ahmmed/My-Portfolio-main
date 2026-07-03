@@ -40,7 +40,7 @@ const ProjectCard = ({ project }) => {
                </span>
             </div>
 
-            <p className="text-slate-400 text-[13px] leading-relaxed mb-5 line-clamp-3">
+            <p className="text-muted text-[14px] leading-relaxed mb-5 line-clamp-3">
                {project?.description}
             </p>
 
@@ -49,7 +49,7 @@ const ProjectCard = ({ project }) => {
                {project?.tags?.map((tag, i) => (
                   <span
                      key={i}
-                     className="text-[10px] bg-[#1f2937]/50 text-slate-300 px-2 py-0.5 rounded-md border border-slate-800"
+                     className="text-xs bg-[#1f2937]/50 text-muted px-2 py-1.5 rounded-md border border-slate-800"
                   >
                      {tag}
                   </span>
@@ -60,6 +60,7 @@ const ProjectCard = ({ project }) => {
             <div className="mt-auto flex items-center gap-2">
                <a
                   href={project?.liveLink}
+                  target='_blank'
                   title="Live Demo"
                   className="flex-1 flex items-center justify-center gap-1.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-2 rounded-lg transition-all text-[11px]"
                >

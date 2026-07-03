@@ -47,7 +47,7 @@ export default function Contact() {
                         </div>
                         <div>
                            <p className="text-slate-500 text-xs uppercase tracking-widest font-bold">
-                              Call Me
+                              Call or Whatsapp Me
                            </p>
                            <p className="text-muted font-medium">
                               +880 1815 321383

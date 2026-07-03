@@ -10,7 +10,7 @@ export default function Footer() {
                {/* Brand/About Section */}
                <div className="flex flex-col gap-4 ">
                   <h2 className="text-2xl font-bold text-foreground text-center md:text-start lg:text-start">
-                     Port<span className="text-amber-500">folio.</span>
+                     Rafi<span className="text-amber-500"> Ahmmed.</span>
                   </h2>
                   <p className="text-foreground text-sm leading-relaxed max-w-xs mx-auto md:mx-0 lg:mx-0 text-center md:text-start lg:text-start">
                      A passionate MERN Stack Developer building modern web
@@ -47,6 +47,14 @@ export default function Footer() {
                            className="hover:text-amber-500 transition-colors"
                         >
                            Skills
+                        </a>
+                     </li>
+                     <li>
+                        <a
+                           href="#education"
+                           className="hover:text-amber-500 transition-colors"
+                        >
+                           Education
                         </a>
                      </li>
                      <li>

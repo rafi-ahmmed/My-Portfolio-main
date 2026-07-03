@@ -34,7 +34,7 @@ const SocialLinks = ({ py = '' }) => {
 
          <a
             href="https://x.com/RafiAhmmed920"
-            target='_blank'
+            target="_blank"
             className="w-10 h-10 bg-slate-900 border border-slate-800 rounded-xl flex items-center justify-center text-slate-400 hover:text-amber-500 hover:border-amber-500/50 transition-all"
          >
             {/* <Mail size={24} /> */}
