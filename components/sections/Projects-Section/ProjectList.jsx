@@ -1,4 +1,4 @@
-import dbConnect from '@/lib/db_connect';
+
 import React from 'react';
 import ProjectCard from './ProjectCard';
 

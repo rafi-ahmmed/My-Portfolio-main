@@ -13,9 +13,8 @@ export default function Footer() {
                      Rafi<span className="text-amber-500"> Ahmmed.</span>
                   </h2>
                   <p className="text-foreground text-sm leading-relaxed max-w-xs mx-auto md:mx-0 lg:mx-0 text-center md:text-start lg:text-start">
-                     A passionate MERN Stack Developer building modern web
-                     applications with a focus on user experience and clean
-                     code.
+                     A passionate web Developer building modern web applications
+                     with a focus on user experience and clean code.
                   </p>
                </div>
 
@@ -90,7 +89,7 @@ export default function Footer() {
             </div>
 
             {/* Divider */}
-            <div className="h-[1px] w-full bg-slate-300 dark:bg-slate-900 mb-8"></div>
+            <div className="h-px w-full bg-slate-300 dark:bg-slate-900 mb-8"></div>
 
             {/* Bottom Section */}
             <div className="flex flex-col md:flex-row justify-center items-center gap-4 text-muted text-xs md:text-sm ">

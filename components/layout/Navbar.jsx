@@ -10,12 +10,11 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ThemeToggleButton } from '../common/ThemeToggleButton';
-import useValidUser from '@/hooks/useValidUser';
 
 export default function Navbar() {
    const pathname = usePathname();
    // console.log(pathname);
-   const { admin } = useValidUser();
+
    // console.log('admin', admin);
    return (
       <nav className="bg-background/80 backdrop-blur-md border-b border-slate-300 dark:border-slate-800 w-full">
@@ -61,14 +60,13 @@ export default function Navbar() {
                >
                   Contact
                </Link>
-               {admin && (
-                  <Link
-                     href="/dashboard"
-                     className="hover:text-foreground transition-colors"
-                  >
-                     Dashboard
-                  </Link>
-               )}
+
+               {/* <Link
+                  href="/dashboard"
+                  className="hover:text-foreground transition-colors"
+               >
+                  Dashboard
+               </Link> */}
 
                <ThemeToggleButton />
             </div>
@@ -133,14 +131,14 @@ export default function Navbar() {
                         asChild
                         className="focus:bg-amber-500/10"
                      >
-                        {admin && (
-                           <Link
+                        
+                           {/* <Link
                               href="/dashboard"
                               className="hover:text-foreground transition-colors"
                            >
                               Dashboard
-                           </Link>
-                        )}
+                           </Link> */}
+                       
                      </DropdownMenuItem>
                   </DropdownMenuContent>
                </DropdownMenu>

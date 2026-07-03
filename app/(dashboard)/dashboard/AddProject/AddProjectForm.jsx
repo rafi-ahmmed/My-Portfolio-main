@@ -39,16 +39,7 @@ const AddProjectForm = () => {
          liveURL,
          gitHubRepoURL,
       };
-      // Send the project in db
-      // const res = await fetch('/api/AddProject', {
-      //    method: 'POST',
-      //    headers: {
-      //       'Content-type': 'application/json',
-      //    },
-      //    body: JSON.stringify(project),
-      // });
-
-      // console.log(await res.json());
+      
    };
    return (
       <form onSubmit={handleAddProject} className="space-y-8">
