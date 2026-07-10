@@ -18,13 +18,13 @@ export default function About() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                {/* Left Side: Text Content */}
                <div className="space-y-6">
-                  <p className="text-muted text-base md:text-lg leading-relaxed mb-8 max-w-2xl text-justify md:text-left">
+                  <p className="text-muted text-base md:text-lg dark:font-normal font-medium leading-relaxed mb-8 max-w-2xl text-justify md:text-left">
                      Hi there! I'm{' '}
-                     <strong className="font-semibold text-white">
+                     <strong className="font-semibold text-shadow-slate-950 text-foreground">
                         Rafi Ahmmed
                      </strong>
                      , a Full Stack Developer specializing in the{' '}
-                     <strong className="font-semibold text-white">
+                     <strong className="font-semibold text-foreground">
                         MERN Stack, Next.js, Prisma, and PostgreSQL
                      </strong>
                      . My journey in programming began with a curiosity to learn
@@ -38,30 +38,30 @@ export default function About() {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
                      {/* Education Info */}
-                     <div className="flex items-start gap-4 p-4 bg-gray-800 dark:bg-slate-900/50 border border-slate-800 rounded-2xl hover:border-amber-500/30 transition-colors group">
-                        <div className="p-3 bg-amber-500/10 rounded-xl text-amber-500 group-hover:bg-amber-500 group-hover:text-slate-950 transition-all">
+                     <div className="flex items-start gap-4 p-4 bg-slate-100/90 dark:bg-slate-900/50 border border-slate-200/80 dark:border-slate-800 rounded-2xl hover:border-amber-500/30 dark:hover:border-amber-500/30 transition-all shadow-[0_4px_20px_-2px_rgba(0,0,0,0.05)] dark:shadow-none group">
+                        <div className="p-3 bg-amber-500/10 rounded-xl text-amber-500 group-hover:bg-amber-500 group-hover:text-slate-950 transition-all shrink-0">
                            <BookOpen size={24} />
                         </div>
                         <div>
-                           <h4 className="text-white font-bold mb-1">
+                           <h4 className="text-slate-800 dark:text-white font-bold mb-1">
                               Education
                            </h4>
-                           <p className="text-slate-500 text-sm">
+                           <p className="text-slate-500 dark:text-slate-400 text-sm font-medium dark:font-normal">
                               Diploma in Computer Science & Technology
                            </p>
                         </div>
                      </div>
 
                      {/* Passion Info */}
-                     <div className="flex items-start gap-4 p-4 bg-gray-800  dark:bg-slate-900/50 border border-slate-800 rounded-2xl hover:border-amber-500/30 transition-colors group">
-                        <div className="p-3 bg-amber-500/10 rounded-xl text-amber-500 group-hover:bg-amber-500 group-hover:text-slate-950 transition-all">
+                     <div className="flex items-start gap-4 p-4 bg-slate-100/90 dark:bg-slate-900/50 border border-slate-200/80 dark:border-slate-800 rounded-2xl hover:border-amber-500/30 dark:hover:border-amber-500/30 transition-all shadow-[0_4px_20px_-2px_rgba(0,0,0,0.05)] dark:shadow-none group">
+                        <div className="p-3 bg-amber-500/10 rounded-xl text-amber-500 group-hover:bg-amber-500 group-hover:text-slate-950 transition-all shrink-0">
                            <Heart size={24} />
                         </div>
                         <div>
-                           <h4 className="text-white font-bold mb-1">
+                           <h4 className="text-slate-800 dark:text-white font-bold mb-1">
                               Hobbies
                            </h4>
-                           <p className="text-slate-500 text-sm">
+                           <p className="text-slate-500 dark:text-slate-400 text-sm font-medium dark:font-normal">
                               Traveling, Bike riding
                            </p>
                         </div>

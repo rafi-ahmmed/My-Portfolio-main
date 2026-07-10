@@ -49,7 +49,7 @@ const skillGroups = [
             url: 'https://i.ibb.co.com/bgGHn42B/icons8-postgresql-96.png',
          },
          {
-            name: 'Prisma',
+            name: 'Prisma ORM',
             url: 'https://i.ibb.co.com/kd78cRZ/icons8-prisma-orm-100.png',
          },
       ],
@@ -80,7 +80,7 @@ const skillGroups = [
 export default function Skills() {
    return (
       <ContainerLayout id="skills">
-         {/* Heading section center kora hoyeche */}
+         {/* Heading section */}
          <div className="mb-12 flex flex-col items-center justify-center text-center">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
                Technical <span className="text-amber-500">Expertise</span>
@@ -95,33 +95,36 @@ export default function Skills() {
 
          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {skillGroups.map((group, index) => (
+               /* Outer Card Group - Fixed Gray Base for Light Mode */
                <div
                   key={index}
-                  className="bg-gray-900 border border-slate-800 rounded-2xl p-5 flex flex-col items-center shadow-lg transition-transform hover:scale-[1.01]"
+                  className="bg-slate-100/80 dark:bg-gray-900 border border-slate-200/60 dark:border-border rounded-2xl p-5 flex flex-col items-center shadow-[0_4px_25px_rgba(0,0,0,0.03)] dark:shadow-xl dark:shadow-black/40 transition-all duration-300 hover:scale-[1.01]"
                >
                   <div className="flex flex-col items-center mb-6">
-                     <div className="p-2 bg-slate-800 rounded-lg mb-2">
+                     {/* Dynamic Header Icon Badge */}
+                     <div className="p-2.5 bg-slate-200/60 dark:bg-slate-800 text-slate-700 dark:text-white rounded-xl mb-2 transition-colors">
                         {group?.title === 'frontend' && (
-                           <Code2 className="w-6 h-6 text-white" />
+                           <Code2 className="w-5 h-5" />
                         )}
                         {group?.title === 'backend' && (
-                           <Server className="w-6 h-6 text-white" />
+                           <Server className="w-5 h-5" />
                         )}
                         {group?.title === 'tools' && (
-                           <Wrench className="w-6 h-6 text-white" />
+                           <Wrench className="w-5 h-5" />
                         )}
                      </div>
-                     <h3 className="text-white font-bold tracking-wide uppercase text-xs opacity-80">
+                     <h3 className="text-foreground font-bold tracking-wider uppercase text-xs opacity-80">
                         {group.title}
                      </h3>
                   </div>
 
-                  {/* justify-center class-ti ekhane add kora hoyeche */}
-                  <div className="grid grid-cols-3 md:grid-cols-2 lg:grid-cols-3 gap-3 w-full justify-center">
+                  {/* Inner Skills Grid */}
+                  <div className="grid grid-cols-3 md:grid-cols-2 lg:grid-cols-3 gap-2.5 w-full justify-center">
                      {group.skills.map((skill, idx) => (
+                        /* Micro Skill Card - Pure White in light mode, dark slate inside dark mode */
                         <div
                            key={idx}
-                           className="bg-gray-800/30 border border-slate-800/50 p-2 rounded-xl flex flex-col items-center justify-center gap-2 hover:bg-slate-800 transition-all group"
+                           className="bg-white dark:bg-gray-800/30 border border-slate-200/80 dark:border-slate-800/50 p-2.5 rounded-xl flex flex-col items-center justify-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-800 hover:border-amber-500/30 dark:hover:border-amber-500/30 transition-all duration-300 group shadow-[0_2px_8px_rgba(0,0,0,0.02)] dark:shadow-none"
                         >
                            <div className="w-10 h-10 flex items-center justify-center relative">
                               {skill.url ? (
@@ -130,13 +133,13 @@ export default function Skills() {
                                     height={38}
                                     src={skill.url}
                                     alt={skill.name}
-                                    className="w-8 h-8 object-contain group-hover:scale-110 transition-transform"
+                                    className="w-8 h-8 object-contain group-hover:scale-110 transition-transform duration-300"
                                  />
                               ) : (
-                                 <div className="w-8 h-8 bg-slate-700 rounded animate-pulse"></div>
+                                 <div className="w-8 h-8 bg-slate-200 dark:bg-slate-700 rounded animate-pulse"></div>
                               )}
                            </div>
-                           <span className="text-[10px] md:text-[13px] text-muted font-medium text-center group-hover:text-white transition-colors">
+                           <span className="text-[11px] md:text-[12px] text-slate-600 dark:text-slate-300 font-medium text-center group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
                               {skill.name}
                            </span>
                         </div>
