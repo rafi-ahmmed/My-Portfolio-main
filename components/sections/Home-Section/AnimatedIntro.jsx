@@ -3,7 +3,7 @@ import { ReactTyped } from 'react-typed';
 
 const AnimatedIntro = () => {
    return (
-      <h2 className="text-4xl md:text-3xl lg:text-4xl font-extrabold mt-4 mb-6 text-foreground leading-tight">
+      <h2 className="text-2xl md:text-3xl lg:text-3xl font-extrabold mt-4 mb-6 text-foreground leading-tight">
          <span>a</span>{' '}
          <ReactTyped
             className="text-amber-500 uppercase"
