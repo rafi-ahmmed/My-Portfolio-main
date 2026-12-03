@@ -9,6 +9,10 @@ const nextConfig = {
 				pathname: "/**",
 			},
 			{
+        protocol: "https",
+        hostname: "res.cloudinary.com",
+         },
+			{
 				protocol: "https",
 				hostname: "i.ibb.co.com",
 				pathname: "/**",

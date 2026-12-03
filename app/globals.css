@@ -15,10 +15,12 @@
 
 :root {
    --bg-main: #fafaf9;   /* Off-white background */
+   --bg-gradient: linear-gradient(135deg, #fffbeb 0%, #fafaf9 50%, #fff7ed 100%);
    --text-main: #020617; /* High contrast dark text for headings */
-   --text-muted: #334155; /* Perfect muted slate for descriptions/subtitles */
-   
-   /* Baki components border layout logic perfect ache */
+   --text-muted: #475569; /* Balanced slate for descriptions/subtitles */
+   --surface-glass: rgba(255, 255, 255, 0.78);
+   --surface-border: rgba(148, 163, 184, 0.25);
+
    --sidebar: hsl(0 0% 98%);
    --sidebar-foreground: hsl(240 5.3% 26.1%);
    --sidebar-primary: hsl(240 5.9% 10%);
@@ -30,9 +32,13 @@
 }
 
 .dark {
-   --bg-main: #020617;
+   --bg-main: #050816;
+   --bg-gradient: linear-gradient(135deg, #040714 0%, #0b1120 55%, #1a0f07 100%);
    --text-main: #f8fafc;
-   --text-muted: #cbd5e1; /* Dark mode-e dynamic contrast perfect ache */
+   --text-muted: #cbd5e1;
+   --surface-glass: rgba(15, 23, 42, 0.6);
+   --surface-border: rgba(255, 255, 255, 0.09);
+
    --sidebar: hsl(240 5.9% 10%);
    --sidebar-foreground: hsl(240 4.8% 95.9%);
    --sidebar-primary: hsl(224.3 76.3% 48%);
@@ -45,6 +51,7 @@
 
 html {
    scroll-behavior: smooth;
+   scroll-padding-top: 6rem;
 }
 
 body {
@@ -86,5 +93,23 @@ button {
    }
    body {
       @apply bg-background text-foreground;
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+   }
+}
+
+@layer utilities {
+   .text-brand-gradient {
+      @apply bg-gradient-to-r from-amber-500 to-orange-500 dark:from-amber-400 dark:to-orange-500 bg-clip-text text-transparent;
+   }
+
+   .bg-brand-gradient {
+      @apply bg-gradient-to-r from-amber-500 to-orange-500;
+   }
+
+   .glass-card {
+      background-color: var(--surface-glass);
+      border-color: var(--surface-border);
+      @apply backdrop-blur-xl border shadow-[0_8px_30px_rgba(15,23,42,0.05)] dark:shadow-[0_12px_40px_rgba(0,0,0,0.45)];
    }
 }

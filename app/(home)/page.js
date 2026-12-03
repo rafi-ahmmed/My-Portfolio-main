@@ -11,8 +11,8 @@ export default function HomePage() {
          <Home />
          <About />
          <Skills />
-         <Education/>
          <Projects />
+         <Education/>
          <Contact />
       </>
    );

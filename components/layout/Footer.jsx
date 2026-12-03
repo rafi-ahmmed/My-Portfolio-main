@@ -1,19 +1,34 @@
+import Link from 'next/link';
 import SocialLinks from '../common/SocialLinks';
+
+const quickLinks = [
+   { label: 'Home', href: '/#home' },
+   { label: 'About Me', href: '/#about' },
+   { label: 'Skills', href: '/#skills' },
+   { label: 'Education', href: '/#education' },
+   { label: 'Projects', href: '/#projects' },
+   { label: 'Contact', href: '/#contact' },
+];
 
 export default function Footer() {
    const currentYear = new Date().getFullYear();
 
    return (
-      <footer className="border-t border-slate-200 dark:border-slate-800 pt-16 pb-8 px-6 transition-colors duration-300">
-         <div className="container mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+      <footer className="relative px-6 pt-16 pb-8 transition-colors duration-300">
+         {/* Top Gradient Divider */}
+         <div
+            aria-hidden="true"
+            className="mx-auto mb-14 h-px max-w-7xl bg-gradient-to-r from-transparent via-amber-500/40 to-transparent"
+         />
+
+         <div className="container mx-auto max-w-6xl">
+            <div className="mb-12 grid grid-cols-1 gap-12 md:grid-cols-3">
                {/* Brand/About Section */}
                <div className="flex flex-col gap-4">
-                  <h2 className="text-2xl font-bold text-foreground text-center md:text-start lg:text-start">
-                     Rafi<span className="text-amber-500"> Ahmmed.</span>
+                  <h2 className="text-center text-2xl font-extrabold text-foreground md:text-start">
+                     Rafi<span className="text-brand-gradient"> Ahmmed.</span>
                   </h2>
-                  {/* Changed description to text-slate-700 for better light mode contrast */}
-                  <p className="text-slate-700 dark:text-slate-400 text-sm leading-relaxed max-w-xs mx-auto md:mx-0 lg:mx-0 text-center md:text-start lg:text-start dark:font-normal font-medium">
+                  <p className="mx-auto max-w-xs text-center text-sm font-medium leading-relaxed text-muted dark:font-normal md:mx-0 md:text-start">
                      A passionate web Developer building modern and scalable web
                      applications with a focus on user experience and clean
                      code.
@@ -22,82 +37,45 @@ export default function Footer() {
 
                {/* Quick Links */}
                <div className="flex flex-col gap-4">
-                  <h3 className="text-foreground font-semibold uppercase tracking-wider text-sm text-center md:text-start lg:text-start">
+                  <h3 className="text-center text-sm font-semibold uppercase tracking-wider text-foreground md:text-start">
                      Quick Links
                   </h3>
-                  {/* Applied dynamic high contrast text layout for links */}
-                  <ul className="flex flex-col gap-2 text-slate-700 dark:text-slate-400 text-sm font-medium text-center md:text-start lg:text-start">
-                     <li>
-                        <a
-                           href="#home"
-                           className="hover:text-amber-600 dark:hover:text-amber-500 transition-colors"
-                        >
-                           Home
-                        </a>
-                     </li>
-                     <li>
-                        <a
-                           href="#about"
-                           className="hover:text-amber-600 dark:hover:text-amber-500 transition-colors"
-                        >
-                           About Me
-                        </a>
-                     </li>
-                     <li>
-                        <a
-                           href="#skills"
-                           className="hover:text-amber-600 dark:hover:text-amber-500 transition-colors"
-                        >
-                           Skills
-                        </a>
-                     </li>
-                     <li>
-                        <a
-                           href="#education"
-                           className="hover:text-amber-600 dark:hover:text-amber-500 transition-colors"
-                        >
-                           Education
-                        </a>
-                     </li>
-                     <li>
-                        <a
-                           href="#projects"
-                           className="hover:text-amber-600 dark:hover:text-amber-500 transition-colors"
-                        >
-                           Projects
-                        </a>
-                     </li>
-                     <li>
-                        <a
-                           href="#contact"
-                           className="hover:text-amber-600 dark:hover:text-amber-500 transition-colors"
-                        >
-                           Contact
-                        </a>
-                     </li>
+                  <ul className="flex flex-col gap-2 text-center text-sm font-medium text-muted md:text-start">
+                     {quickLinks.map((link) => (
+                        <li key={link.href}>
+                           <Link
+                              href={link.href}
+                              className="transition-colors hover:text-amber-600 dark:hover:text-amber-400"
+                           >
+                              {link.label}
+                           </Link>
+                        </li>
+                     ))}
                   </ul>
                </div>
 
                {/* Social Media */}
-               <div className="flex flex-col gap-4 items-center md:items-start">
-                  <h3 className="text-foreground font-semibold uppercase tracking-wider text-sm text-center md:text-start lg:text-start mb-1">
+               <div className="flex flex-col items-center gap-4 md:items-start">
+                  <h3 className="mb-1 text-center text-sm font-semibold uppercase tracking-wider text-foreground md:text-start">
                      Connect with me
                   </h3>
 
                   <SocialLinks />
-                  <p className="text-slate-600 dark:text-slate-400 text-xs mt-2 italic text-center md:text-start lg:text-start">
+                  <p className="mt-2 text-center text-xs italic text-muted md:text-start">
                      Available for new opportunities.
                   </p>
                </div>
             </div>
 
-            {/* Divider Line - Clean Light Color */}
-            <div className="h-px w-full bg-slate-200 dark:bg-slate-800/80 mb-8"></div>
+            <div className="mb-8 h-px w-full bg-slate-200/80 dark:bg-white/10" />
 
-            {/* Bottom Section */}
-            <div className="flex flex-col md:flex-row justify-center items-center gap-4 text-slate-600 dark:text-slate-400 text-xs md:text-sm font-medium">
+            <div className="flex flex-col items-center justify-center gap-4 text-xs font-medium text-muted md:flex-row md:text-sm">
                <p className="text-center">
-                  © {currentYear} Rafi Ahmmed. All Rights Reserved.
+                  © {currentYear}{' '}
+                  <span className="text-brand-gradient font-semibold">
+                     Rafi Ahmmed
+                  </span>
+                  . All Rights Reserved.
                </p>
             </div>
          </div>

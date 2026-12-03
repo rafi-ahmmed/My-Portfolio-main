@@ -1,74 +1,82 @@
 import React from 'react';
-import { Mail, Phone, MapPin } from 'lucide-react';
-import ContactForm from './ContactForm';
+import { Mail, MapPin, MessageSquare, Phone } from 'lucide-react';
+import {
+   MotionItem,
+   MotionStagger,
+   SectionHeader,
+} from '@/components/common/MotionPrimitives';
 import SocialLinks from '@/components/common/SocialLinks';
 import ContainerLayout from '@/components/layout/ContainerLayout';
+import ContactForm from './ContactForm';
 
 export default function Contact() {
    return (
       <ContainerLayout id="contact">
-         <div className="max-w-6xl mx-auto">
-            {/* Section Heading */}
-            <div className="mb-16 flex flex-col items-center justify-center text-center">
-               <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-                  Get In <span className="text-amber-500">Touch</span>
-               </h2>
-               <div className="h-1 w-20 bg-amber-500 rounded-full mb-6"></div>
-               <p className="text-muted max-w-xl">
-                  Have a project in mind or just want to say hi? Feel free to
-                  reach out! I am always open to discussing new opportunities.
-               </p>
-            </div>
+         <div className="mx-auto max-w-6xl">
+            <SectionHeader
+               badge="Contact"
+               badgeIcon={<MessageSquare size={13} />}
+               title="Get In"
+               highlight="Touch"
+               description="Have a project in mind or just want to say hi? Feel free to reach out! I am always open to discussing new opportunities."
+            />
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <MotionStagger className="grid grid-cols-1 gap-10 lg:grid-cols-2">
                {/* Left Side: Contact Information */}
-               <div className="space-y-8">
-                  {/* Info Box Wrapper - Dynamic Slate Container to match previous cards */}
-                  <div className="flex flex-col gap-6 bg-slate-100/80 dark:bg-gray-900 border border-slate-200/60 dark:border-border p-6 rounded-2xl shadow-[0_4px_25px_rgba(0,0,0,0.03)] dark:shadow-xl dark:shadow-black/40 transition-colors duration-300">
-                     <h2 className="text-2xl font-bold text-amber-600 dark:text-amber-500">
+               <MotionItem className="space-y-8">
+                  <div className="glass-card relative flex flex-col gap-6 overflow-hidden rounded-2xl p-6 transition-colors duration-300 md:p-8">
+                     <div className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-brand-gradient opacity-80" />
+
+                     <h3 className="text-brand-gradient text-2xl font-extrabold">
                         Rafi Ahmmed
-                     </h2>
+                     </h3>
 
                      {/* Email */}
-                     <div className="flex items-center gap-5 group">
-                        <div className="w-12 h-12 bg-white dark:bg-gray-800/40 border border-slate-200 dark:border-slate-800/50 rounded-2xl flex items-center justify-center text-amber-600 dark:text-amber-500 group-hover:border-amber-500/50 transition-all shadow-[0_2px_8px_rgba(0,0,0,0.02)] dark:shadow-none">
-                           <Mail size={22} />
+                     <div className="group flex items-center gap-4">
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-amber-500/20 bg-gradient-to-br from-amber-500/15 to-orange-500/15 text-amber-500 transition-all duration-300 group-hover:bg-brand-gradient group-hover:text-white group-hover:shadow-md">
+                           <Mail size={20} />
                         </div>
                         <div>
-                           <p className="text-slate-400 dark:text-slate-500 text-xs uppercase tracking-widest font-bold">
+                           <p className="text-xs font-bold uppercase tracking-widest text-muted">
                               Email Me
                            </p>
-                           <p className="text-foreground font-medium break-all sm:break-words text-sm md:text-base">
+                           <a
+                              href="mailto:rafi.ahmmed920@gmail.com"
+                              className="break-all text-sm font-medium text-foreground transition-colors hover:text-amber-500 sm:break-words md:text-base"
+                           >
                               rafi.ahmmed920@gmail.com
-                           </p>
+                           </a>
                         </div>
                      </div>
 
                      {/* Phone */}
-                     <div className="flex items-center gap-5 group">
-                        <div className="w-12 h-12 bg-white dark:bg-gray-800/40 border border-slate-200 dark:border-slate-800/50 rounded-2xl flex items-center justify-center text-amber-600 dark:text-amber-500 group-hover:border-amber-500/50 transition-all shadow-[0_2px_8px_rgba(0,0,0,0.02)] dark:shadow-none">
-                           <Phone size={22} />
+                     <div className="group flex items-center gap-4">
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-amber-500/20 bg-gradient-to-br from-amber-500/15 to-orange-500/15 text-orange-500 transition-all duration-300 group-hover:bg-brand-gradient group-hover:text-white group-hover:shadow-md">
+                           <Phone size={20} />
                         </div>
                         <div>
-                           <p className="text-slate-400 dark:text-slate-500 text-xs uppercase tracking-widest font-bold">
-                              Call or Whatsapp Me
+                           <p className="text-xs font-bold uppercase tracking-widest text-muted">
+                              Call or WhatsApp Me
                            </p>
-                           <p className="text-foreground font-medium text-sm md:text-base">
+                           <a
+                              href="tel:+8801815321383"
+                              className="text-sm font-medium text-foreground transition-colors hover:text-amber-500 md:text-base"
+                           >
                               +880 1815 321383
-                           </p>
+                           </a>
                         </div>
                      </div>
 
                      {/* Location */}
-                     <div className="flex items-center gap-5 group">
-                        <div className="w-12 h-12 bg-white dark:bg-gray-800/40 border border-slate-200 dark:border-slate-800/50 rounded-2xl flex items-center justify-center text-amber-600 dark:text-amber-500 group-hover:border-amber-500/50 transition-all shadow-[0_2px_8px_rgba(0,0,0,0.02)] dark:shadow-none">
-                           <MapPin size={22} />
+                     <div className="group flex items-center gap-4">
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-amber-500/20 bg-gradient-to-br from-amber-500/15 to-orange-500/15 text-amber-500 transition-all duration-300 group-hover:bg-brand-gradient group-hover:text-white group-hover:shadow-md">
+                           <MapPin size={20} />
                         </div>
                         <div>
-                           <p className="text-slate-400 dark:text-slate-500 text-xs uppercase tracking-widest font-bold">
+                           <p className="text-xs font-bold uppercase tracking-widest text-muted">
                               Location
                            </p>
-                           <p className="text-foreground font-medium text-sm md:text-base">
+                           <p className="text-sm font-medium text-foreground md:text-base">
                               Bogura, Bangladesh
                            </p>
                         </div>
@@ -76,17 +84,19 @@ export default function Contact() {
                   </div>
 
                   {/* Social Links Layout */}
-                  <div className="space-y-2">
-                     <p className="text-muted text-xs font-semibold uppercase tracking-wider">
+                  <div className="space-y-3">
+                     <p className="text-center text-xs font-semibold uppercase tracking-widest text-muted md:text-left">
                         Follow me on
                      </p>
                      <SocialLinks />
                   </div>
-               </div>
+               </MotionItem>
 
                {/* Right Side: Contact Form */}
-               <ContactForm />
-            </div>
+               <MotionItem>
+                  <ContactForm />
+               </MotionItem>
+            </MotionStagger>
          </div>
       </ContainerLayout>
    );

@@ -1,155 +1,153 @@
 import {
-	ArrowLeft,
-	CheckCircle2,
-	ExternalLink,
-	Github,
-	Globe,
-} from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
-import React from "react";
-import ContainerLayout from "@/components/layout/ContainerLayout";
-import BottomBoxes from "@/components/sections/projectDetails-section/BottomBoxes";
-import projects from "@/data/project.json";
+   ArrowLeft,
+   CheckCircle2,
+   ExternalLink,
+   Github,
+   Globe,
+} from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
+import React from 'react';
+import ContainerLayout from '@/components/layout/ContainerLayout';
+import BottomBoxes from '@/components/sections/projectDetails-section/BottomBoxes';
+import { Badge } from '@/components/ui/badge';
+import projects from '@/data/project.json';
 
 export default async function ProjectDetailsPage({ params }) {
-	const { id } = await params;
-	const project = projects.find((p) => p.id === Number(id)) || {};
+   const { id } = await params;
+   const project = projects.find((p) => p.id === Number(id)) || {};
 
-	return (
-		<ContainerLayout className="py-6">
-			{/* Back Button - Fixed text visibility in Light Mode */}
-			<div className="mb-8">
-				<Link
-					href="/#projects"
-					className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-foreground hover:text-amber-600 dark:hover:text-amber-500 transition-colors group"
-				>
-					<ArrowLeft
-						size={16}
-						className="text-amber-600 dark:text-amber-500 transform group-hover:-translate-x-1 transition-transform"
-					/>
-					Back to Projects
-				</Link>
-			</div>
+   return (
+      <ContainerLayout className="py-8">
+         {/* Back Button */}
+         <div className="mb-8">
+            <Link
+               href="/#projects"
+               className="glass-card group inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider text-foreground transition-all hover:border-amber-500/40 hover:text-amber-600 dark:hover:text-amber-400"
+            >
+               <ArrowLeft
+                  size={15}
+                  className="text-amber-500 transition-transform group-hover:-translate-x-1"
+               />
+               Back to Projects
+            </Link>
+         </div>
 
-			{/* ---------------- Main Split Section ---------------- */}
-			<div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-				{/* Left Side: Mockup Image + Challenges & Plans  */}
-				<div className="lg:col-span-7 space-y-8 lg:sticky lg:top-6">
-					{/* Project Image - Fixed Background and Separation for Light Mode */}
-					<div className="relative aspect-video w-full rounded-2xl overflow-hidden border border-slate-200/60 dark:border-slate-800 bg-white dark:bg-[#0b1329]/40 shadow-[0_4px_25px_rgba(0,0,0,0.03)] dark:shadow-2xl p-2.5 transition-colors duration-300">
-						<div className="relative w-full h-full rounded-xl overflow-hidden border border-slate-100 dark:border-slate-900">
-							<Image
-								src={
-									project.image ||
-									"https://images.unsplash.com/photo-1555066931-4365d14bab8c"
-								}
-								alt={project.title || "Project Banner"}
-								fill
-								className="object-cover object-top"
-								priority
-							/>
-						</div>
-					</div>
+         {/* Main Split Section */}
+         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+            {/* Left Side: Mockup Image + Challenges & Plans */}
+            <div className="space-y-8 lg:sticky lg:top-8 lg:col-span-7">
+               <div className="glass-card relative aspect-video w-full overflow-hidden rounded-2xl p-2.5 transition-colors duration-300">
+                  <div className="relative h-full w-full overflow-hidden rounded-xl border border-slate-200/70 dark:border-white/10">
+                     <Image
+                        src={
+                           project.image ||
+                           'https://images.unsplash.com/photo-1555066931-4365d14bab8c'
+                        }
+                        alt={project.title || 'Project Banner'}
+                        fill
+                        className="object-cover object-top"
+                        priority
+                     />
+                  </div>
+               </div>
 
-					<div className="hidden lg:grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
-						<BottomBoxes project={project} />
-					</div>
-				</div>
+               <div className="hidden grid-cols-1 gap-5 pt-2 md:grid-cols-2 lg:grid">
+                  <BottomBoxes project={project} />
+               </div>
+            </div>
 
-				{/* Right Side: Title, Desc, Tags, Features, Links */}
-				<div className="lg:col-span-5 space-y-6">
-					<div>
-						{/* Badge Category Tag */}
-						<span className="text-[10px] bg-amber-600/15 dark:bg-amber-500/10 text-amber-700 dark:text-amber-500 px-2.5 py-1 rounded-full uppercase tracking-widest font-bold border border-amber-600/20 dark:border-amber-500/20">
-							{project.type || "Full Stack Project"}
-						</span>
-						<h1 className="text-3xl md:text-4xl font-extrabold text-amber-600 dark:text-amber-500 mt-3 tracking-tight">
-							{project.title || "Project Name"}
-						</h1>
-					</div>
+            {/* Right Side: Title, Desc, Tags, Features, Links */}
+            <div className="space-y-6 lg:col-span-5">
+               <div>
+                  <Badge
+                     variant="outline"
+                     className="border-amber-500/25 bg-amber-500/10 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-amber-700 dark:text-amber-400"
+                  >
+                     {project.type || 'Full Stack Project'}
+                  </Badge>
+                  <h1 className="text-brand-gradient mt-3 text-3xl font-extrabold tracking-tight md:text-4xl">
+                     {project.title || 'Project Name'}
+                  </h1>
+               </div>
 
-					{/* Brief Description */}
-					<p className="text-muted text-sm md:text-base dark:font-normal font-medium leading-relaxed">
-						{project.description || "Project description goes here."}
-					</p>
+               <p className="text-sm font-medium leading-relaxed text-muted dark:font-normal md:text-base">
+                  {project.description || 'Project description goes here.'}
+               </p>
 
-					{/* Technology Stack (Dynamic inline tags for light mode compatibility) */}
-					<div className="flex flex-wrap gap-2 pt-2">
-						{project.tags?.map((tech, index) => (
-							<span
-								key={index}
-								className="text-xs bg-sky-500/10 dark:bg-sky-500/10 border border-sky-500/20 dark:border-sky-500/20 text-sky-700 dark:text-sky-300 px-3 py-1.5 rounded-lg font-semibold tracking-wide"
-							>
-								{tech}
-							</span>
-						))}
-					</div>
+               {/* Technology Stack */}
+               <div className="flex flex-wrap gap-2 pt-2">
+                  {project.tags?.map((tech, index) => (
+                     <span
+                        key={index}
+                        className="rounded-lg border border-amber-500/20 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold tracking-wide text-amber-700 dark:text-amber-300"
+                     >
+                        {tech}
+                     </span>
+                  ))}
+               </div>
 
-					{/* Key Features Section */}
-					<div className="border-t border-slate-200/80 dark:border-slate-800/60 pt-5">
-						<h3 className="text-sm font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-3">
-							Key Features
-						</h3>
-						<ul className="space-y-2.5 text-slate-600 dark:text-slate-400 text-sm">
-							{project.features?.map((feature, index) => (
-								<li key={index} className="flex items-start gap-2.5">
-									<CheckCircle2
-										className="text-amber-600 dark:text-amber-500 shrink-0 mt-0.5"
-										size={16}
-									/>
-									<span className="dark:font-normal font-medium">
-										{feature}
-									</span>
-								</li>
-							))}
-						</ul>
-					</div>
+               {/* Key Features Section */}
+               <div className="border-t border-slate-200/80 pt-5 dark:border-white/10">
+                  <h3 className="mb-3 text-sm font-bold uppercase tracking-wider text-foreground">
+                     Key Features
+                  </h3>
+                  <ul className="space-y-2.5 text-sm text-muted">
+                     {project.features?.map((feature, index) => (
+                        <li key={index} className="flex items-start gap-2.5">
+                           <CheckCircle2
+                              className="mt-0.5 shrink-0 text-amber-500"
+                              size={16}
+                           />
+                           <span className="font-medium dark:font-normal">
+                              {feature}
+                           </span>
+                        </li>
+                     ))}
+                  </ul>
+               </div>
 
-					{/* Action Buttons - Fully Dynamic For Both Modes */}
-					<div className="grid grid-cols-2 lg:grid-cols-3 gap-3 pt-4 border-t border-slate-200/80 dark:border-slate-800/60 pb-4">
-						{/* Client Repo */}
-						<a
-							href={project.clientLink || "#"}
-							target="_blank"
-							rel="noopener noreferrer"
-							className="flex items-center justify-center gap-2 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/50 text-slate-600 dark:text-slate-200 hover:border-amber-500/50 hover:text-amber-600 dark:hover:text-amber-500 px-4 py-2.5 rounded-lg text-xs font-semibold transition-all"
-						>
-							<Github size={16} />
-							Client Repo
-						</a>
+               {/* Action Buttons */}
+               <div className="grid grid-cols-2 gap-3 border-t border-slate-200/80 pt-4 pb-4 dark:border-white/10 lg:grid-cols-3">
+                  <a
+                     href={project.clientLink || '#'}
+                     target="_blank"
+                     rel="noopener noreferrer"
+                     className="glass-card flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold text-foreground transition-all hover:border-amber-500/40 hover:text-amber-600 dark:hover:text-amber-400"
+                  >
+                     <Github size={16} />
+                     Client Repo
+                  </a>
 
-						{/* Server Repo */}
-						{project.serverLink && (
-							<a
-								href={project.serverLink}
-								target="_blank"
-								rel="noopener noreferrer"
-								className="flex items-center justify-center gap-2 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/50 text-slate-600 dark:text-slate-200 hover:border-amber-500/50 hover:text-amber-600 dark:hover:text-amber-500 px-4 py-2.5 rounded-lg text-xs font-semibold transition-all"
-							>
-								<Github size={16} />
-								Server Repo
-							</a>
-						)}
+                  {project.serverLink && (
+                     <a
+                        href={project.serverLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="glass-card flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold text-foreground transition-all hover:border-amber-500/40 hover:text-amber-600 dark:hover:text-amber-400"
+                     >
+                        <Github size={16} />
+                        Server Repo
+                     </a>
+                  )}
 
-						{/* Live Demo */}
-						<a
-							href={project.liveLink || "#"}
-							target="_blank"
-							rel="noopener noreferrer"
-							className="col-span-2 lg:col-span-1 flex items-center justify-center gap-2 bg-amber-600/90 hover:bg-amber-600 dark:bg-amber-500 dark:hover:bg-amber-600 text-white dark:text-slate-950 px-5 py-2.5 rounded-lg text-xs font-bold transition-all"
-						>
-							<Globe size={16} />
-							Live Demo
-							<ExternalLink size={12} />
-						</a>
-					</div>
+                  <a
+                     href={project.liveLink || '#'}
+                     target="_blank"
+                     rel="noopener noreferrer"
+                     className="bg-brand-gradient col-span-2 flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold text-white shadow-[0_8px_22px_rgba(249,115,22,0.28)] transition-all hover:opacity-95 lg:col-span-1"
+                  >
+                     <Globe size={16} />
+                     Live Demo
+                     <ExternalLink size={12} />
+                  </a>
+               </div>
 
-					<div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 border-t border-slate-200/80 dark:border-slate-800/60 lg:hidden">
-						<BottomBoxes project={project} />
-					</div>
-				</div>
-			</div>
-		</ContainerLayout>
-	);
+               <div className="grid grid-cols-1 gap-6 border-t border-slate-200/80 pt-6 dark:border-white/10 md:grid-cols-2 lg:hidden">
+                  <BottomBoxes project={project} />
+               </div>
+            </div>
+         </div>
+      </ContainerLayout>
+   );
 }

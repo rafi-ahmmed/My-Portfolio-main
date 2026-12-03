@@ -1,61 +1,69 @@
-import ContainerLayout from '@/components/layout/ContainerLayout';
 import { Building2, GraduationCap, MapPin } from 'lucide-react';
 import React from 'react';
+import {
+   MotionItem,
+   MotionStagger,
+   SectionHeader,
+} from '@/components/common/MotionPrimitives';
+import ContainerLayout from '@/components/layout/ContainerLayout';
 
 const Education = () => {
    return (
       <ContainerLayout id="education">
-         {/* Section Header */}
-         <div className="flex flex-col items-center justify-center text-center mb-12">
-            <div className="flex items-center gap-2.5 bg-amber-500/10 text-amber-600 dark:text-amber-500 px-4 py-1.5 rounded-full border border-amber-500/20 text-xs font-bold uppercase tracking-widest mb-3">
-               <GraduationCap size={14} /> Qualifications
-            </div>
-            <h2 className="text-3xl md:text-4xl font-extrabold text-foreground tracking-tight">
-               My Academic <span className="text-amber-500">Journey</span>
-            </h2>
-            <div className="w-16 h-1 bg-amber-500 rounded-full mt-3" />
-         </div>
+         <SectionHeader
+            badge="Qualifications"
+            badgeIcon={<GraduationCap size={14} />}
+            title="My Academic"
+            highlight="Journey"
+         />
 
          {/* Timeline Content */}
-         <div className="relative border-l border-slate-200 dark:border-slate-800 ml-4 md:ml-6 space-y-10">
-            {/* Diploma Card (Studying) */}
-            <div className="relative pl-6 sm:pl-8 group">
-               {/* Timeline Node dot - Dynamic ring color for light/dark */}
-               <div className="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-amber-500 border-4 border-white dark:border-slate-950 ring-4 ring-amber-500/20 group-hover:scale-125 group-hover:ring-amber-500/40 transition-all duration-300" />
+         <MotionStagger className="relative mx-auto max-w-6xl pl-6 md:pl-8">
+            {/* Gradient Timeline Line */}
+            <div
+               aria-hidden="true"
+               className="absolute top-2 bottom-2 left-2.5 w-0.5 rounded-full bg-gradient-to-b from-amber-500 to-orange-500/30"
+            />
 
-               {/* Card Background - Matched with Project Card style */}
-               <div className="bg-slate-100/80 dark:bg-gray-900 border border-slate-200/60 dark:border-border rounded-2xl p-5 md:p-6 hover:border-amber-500/30 dark:hover:border-amber-500/30 transition-all duration-300 shadow-[0_4px_25px_rgba(0,0,0,0.03)] dark:shadow-xl dark:shadow-black/40 backdrop-blur-sm relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-24 h-24 bg-amber-500/5 rounded-full blur-2xl pointer-events-none" />
+            {/* Diploma Card (Studying) */}
+            <MotionItem className="group relative pl-4 sm:pl-6">
+               {/* Timeline Node Dot */}
+               <div className="absolute -left-[22px] top-6 h-4 w-4 rounded-full border-4 border-background bg-brand-gradient ring-4 ring-amber-500/20 transition-all duration-300 group-hover:scale-125 group-hover:ring-amber-500/40" />
+
+               <div className="glass-card relative overflow-hidden rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-amber-500/40 md:p-8">
+                  <div className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-brand-gradient opacity-70" />
+                  <div className="pointer-events-none absolute -top-10 -right-10 h-36 w-36 rounded-full bg-amber-500/10 blur-3xl" />
 
                   {/* Badge with Studying status */}
-                  <span className="inline-block text-[10px] bg-amber-500/10 text-amber-600 dark:text-amber-500 px-2.5 py-1 rounded-full uppercase tracking-wider font-bold border border-amber-500/20">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/25 bg-amber-500/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+                     <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-500" />
                      Studying | 7th Semester (Final Year)
                   </span>
 
-                  <h3 className="text-lg md:text-2xl font-bold text-foreground mt-3 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+                  <h3 className="mt-3.5 text-lg font-bold text-foreground transition-colors group-hover:text-amber-600 dark:group-hover:text-amber-400 md:text-2xl">
                      Diploma in Computer Science and Technology
                   </h3>
 
-                  <div className="flex items-center gap-2 text-muted text-sm font-medium mt-1.5">
-                     <Building2 size={15} className="text-amber-500/70" />
+                  <div className="mt-2 flex items-center gap-2 text-sm font-medium text-muted">
+                     <Building2 size={15} className="shrink-0 text-amber-500" />
                      <span>Institute of Information Technology, Bogura</span>
                   </div>
 
-                  {/* Info Row (Tags) - Eye-soothing Contrast */}
-                  <div className="flex flex-wrap items-center gap-4 text-xs text-slate-600 dark:text-slate-400 mt-5 pt-4 border-t border-slate-200/80 dark:border-slate-800/60">
-                     <span className="bg-white dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800/50 px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-300 font-medium">
+                  {/* Info Row */}
+                  <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-slate-200/80 pt-4 text-xs text-slate-600 dark:border-white/10 dark:text-slate-300">
+                     <span className="rounded-lg border border-slate-200/80 bg-white/80 px-3 py-1.5 font-medium dark:border-white/10 dark:bg-white/5">
                         Start Year:{' '}
-                        <span className="text-amber-600 dark:text-amber-400 font-semibold">
+                        <span className="font-semibold text-amber-600 dark:text-amber-400">
                            2022
                         </span>
                      </span>
-                     <span className="bg-white dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800/50 px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-300 font-medium">
+                     <span className="rounded-lg border border-slate-200/80 bg-white/80 px-3 py-1.5 font-medium dark:border-white/10 dark:bg-white/5">
                         Passing Year:{' '}
-                        <span className="text-slate-400 dark:text-amber-400/50">
+                        <span className="text-slate-400 dark:text-amber-400/60">
                            —
                         </span>
                      </span>
-                     <span className="flex items-center gap-1.5 bg-white dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800/50 px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-300">
+                     <span className="flex items-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/80 px-3 py-1.5 font-medium dark:border-white/10 dark:bg-white/5">
                         <MapPin
                            size={13}
                            className="text-amber-600 dark:text-amber-400"
@@ -64,8 +72,8 @@ const Education = () => {
                      </span>
                   </div>
                </div>
-            </div>
-         </div>
+            </MotionItem>
+         </MotionStagger>
       </ContainerLayout>
    );
 };

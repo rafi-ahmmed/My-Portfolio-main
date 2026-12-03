@@ -1,87 +1,93 @@
 'use client';
-import { ExternalLink, Layout, List, Server } from 'lucide-react';
-import Image from 'next/image';
+
+import { ExternalLink, List } from 'lucide-react';
 import { motion } from 'motion/react';
+import Image from 'next/image';
 import Link from 'next/link';
+import { MotionItem } from '@/components/common/MotionPrimitives';
+import { Badge } from '@/components/ui/badge';
 
 const ProjectCard = ({ project }) => {
    return (
-      <motion.div
-         whileHover={{
-            scale: 1.02,
-         }}
-         transition={{
-            duration: 0.1,
-            ease: 'easeInOut',
-         }}
-         className="bg-slate-100/80 dark:bg-gray-900 border border-slate-200/60 dark:border-border p-0 rounded-2xl overflow-hidden shadow-[0_4px_25px_rgba(0,0,0,0.03)] dark:shadow-xl dark:shadow-black/40 hover:border-amber-500/30 dark:hover:border-amber-500/30 transition-all duration-300 flex flex-col group"
-      >
-         {/* Project Image Wrapper - Fixed Separation for Light Mode */}
-         <Link href={`/projects/${project.id}`}>
-            <div className="relative p-2.5 bg-white dark:bg-transparent transition-colors duration-300">
-               <div className="relative overflow-hidden aspect-video cursor-pointer rounded-xl border border-slate-200/60 dark:border-slate-800/80 shadow-[0_2px_10px_rgba(0,0,0,0.02)] dark:shadow-none">
-                  <Image
-                     src={project?.image}
-                     alt={project?.title}
-                     fill
-                     className="object-cover object-top "
-                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  />
+      <MotionItem className="h-full">
+         <motion.div
+            whileHover={{ y: -6 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 24 }}
+            className="glass-card group relative flex h-full flex-col overflow-hidden rounded-2xl p-0 transition-colors duration-300 hover:border-amber-500/40"
+         >
+            {/* Subtle Gradient Top Accent on Hover */}
+            <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-0.5 bg-brand-gradient opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+
+            {/* Project Image Wrapper */}
+            <Link href={`/projects/${project.id}`} className="block">
+               <div className="relative bg-white/60 p-2.5 transition-colors duration-300 dark:bg-white/[0.02]">
+                  <div className="relative aspect-video cursor-pointer overflow-hidden rounded-xl border border-slate-200/70 shadow-sm dark:border-white/10">
+                     <Image
+                        src={project?.image}
+                        alt={project?.title}
+                        fill
+                        className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                     />
+                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/30 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                  </div>
+               </div>
+            </Link>
+
+            {/* Project Content */}
+            <div className="flex grow flex-col p-5">
+               <div className="mb-3 flex items-start justify-between gap-2">
+                  <h3 className="text-lg font-bold text-foreground transition-colors group-hover:text-amber-600 dark:group-hover:text-amber-400">
+                     {project?.title}
+                  </h3>
+
+                  <Badge
+                     variant="outline"
+                     className="shrink-0 border-amber-500/25 bg-amber-500/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400"
+                  >
+                     {project?.type}
+                  </Badge>
+               </div>
+
+               <p className="mb-5 line-clamp-3 text-[14px] font-medium leading-relaxed text-muted dark:font-normal">
+                  {project?.description}
+               </p>
+
+               {/* Tech Tags */}
+               <div className="mb-6 flex flex-wrap gap-1.5">
+                  {project?.tags?.map((tag, i) => (
+                     <span
+                        key={i}
+                        className="rounded-md border border-slate-200/80 bg-white/80 px-2.5 py-1 text-xs font-medium text-slate-600 transition-colors dark:border-white/10 dark:bg-white/5 dark:text-slate-300"
+                     >
+                        {tag}
+                     </span>
+                  ))}
+               </div>
+
+               {/* Buttons Row */}
+               <div className="mt-auto flex items-center gap-2.5">
+                  <a
+                     href={project?.liveLink}
+                     target="_blank"
+                     rel="noopener noreferrer"
+                     title="Live Demo"
+                     className="bg-brand-gradient flex flex-1 items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-bold text-white shadow-[0_6px_18px_rgba(249,115,22,0.25)] transition-all duration-300 hover:opacity-95 hover:shadow-[0_8px_22px_rgba(249,115,22,0.4)] active:scale-95"
+                  >
+                     <ExternalLink size={14} /> Live
+                  </a>
+
+                  <Link
+                     href={`/projects/${project.id}`}
+                     title="Details"
+                     className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-amber-500/25 bg-amber-500/8 py-2.5 text-xs font-semibold text-amber-700 transition-all duration-300 hover:border-amber-500/50 hover:bg-amber-500/15 active:scale-95 dark:text-amber-400"
+                  >
+                     <List size={14} /> Details
+                  </Link>
                </div>
             </div>
-         </Link>
-
-         {/* Project Content */}
-         <div className="p-5 flex flex-col grow">
-            <div className="flex justify-between items-start mb-3">
-               <h3 className="text-lg font-bold text-amber-600 dark:text-amber-500 transition-colors">
-                  {project?.title}
-               </h3>
-
-               {/* Category Badge */}
-               <span className="text-[10px] bg-amber-600/15 dark:bg-amber-500/10 text-amber-700 dark:text-amber-500 px-2.5 py-1 rounded-full uppercase tracking-wider font-bold border border-amber-600/20 dark:border-amber-500/20 shadow-sm shadow-amber-600/5 dark:shadow-none transition-colors">
-                  {project?.type}
-               </span>
-            </div>
-
-            <p className="text-muted dark:font-normal font-medium text-[14px] leading-relaxed mb-5 line-clamp-3">
-               {project?.description}
-            </p>
-
-            {/* Tech Tags */}
-            <div className="flex flex-wrap gap-1.5 mb-6">
-               {project?.tags?.map((tag, i) => (
-                  <span
-                     key={i}
-                     className="text-xs bg-white dark:bg-slate-800/40 text-slate-600 dark:text-slate-300 px-2.5 py-1 rounded-md border border-slate-200/80 dark:border-slate-800/50 font-medium transition-colors"
-                  >
-                     {tag}
-                  </span>
-               ))}
-            </div>
-
-            {/* Buttons Row */}
-            <div className="mt-auto flex items-center gap-2">
-               {/* Live Demo Button */}
-               <a
-                  href={project?.liveLink}
-                  target="_blank"
-                  title="Live Demo"
-                  className="flex-1 flex items-center justify-center gap-1.5 bg-amber-600/90 hover:bg-amber-600 dark:bg-amber-500 dark:hover:bg-amber-600 text-white dark:text-slate-950 font-bold py-2 rounded-lg transition-all text-[11px] shadow-sm"
-               >
-                  <ExternalLink size={14} /> Live
-               </a>
-
-               <a
-                  href={`/projects/${project.id}`}
-                  title="Details"
-                  className="flex-1 flex items-center justify-center gap-1.5 bg-amber-500/5 dark:bg-amber-500/5 border border-amber-500/20 text-amber-600 dark:text-amber-500 hover:bg-amber-500/10 hover:border-amber-500/40 font-semibold py-2 rounded-lg transition-all text-[11px]"
-               >
-                  <List size={14} /> Details
-               </a>
-            </div>
-         </div>
-      </motion.div>
+         </motion.div>
+      </MotionItem>
    );
 };
 

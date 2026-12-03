@@ -1,6 +1,46 @@
 [
 	{
-		"id": 4,
+  "id": 1,
+  "title": "Life-Drop",
+  "description": "Life-Drop is a full-stack blood donation and emergency assistance platform designed to connect blood donors, patients, hospitals, and administrators. Patients and hospitals can submit blood requests, administrators can review and approve requests, and eligible donors can find and respond to matching blood donation requests. The platform also supports fundraising campaigns and secure online payments.",
+  "image": "https://res.cloudinary.com/dghtlkpri/image/upload/v1796286850/banner_fmluz9.png",
+  "type": "Full Stack",
+  "tags": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Node.js",
+    "Express.js",
+    "PostgreSQL",
+    "Prisma ORM",
+    "Tailwind CSS",
+    "Shadcn UI",
+    "TanStack Query",
+    "JWT",
+    "Passport.js",
+    "Redis",
+    "Nodemailer",
+    "bKash Payment",
+    "SSLCommerz Payment"
+  ],
+  "features": [
+    "Role-based dashboards for Super Admins, Admins, Donors, and Patients",
+    "Blood donation requests with administrative review and approval",
+    "Donor matching based on blood group, location, and availability",
+    "Donor request management with acceptance and completion tracking",
+    "Donation eligibility tracking with a three-month donation interval",
+    "Secure online payments through bKash and SSLCommerz",
+    "OTP-based email verification and Google authentication"
+  ],
+  "challenges": "Designing a reliable blood donation workflow was one of the main challenges. Managing multiple user roles, request approval, donor matching, donation eligibility, and request completion required careful business logic. Integrating payment gateways and maintaining consistent application state across the frontend and backend also required careful implementation.",
+  "futurePlans": "In the future, I plan to enhance Life-Drop by introducing real-time notifications, more advanced donor matching, location-based search, improved analytics, and better emergency response features. I also aim to improve platform scalability, security, performance, and overall user experience.",
+  "clientLink": "https://github.com/rafi-ahmmed/LifeDrop-frontend",
+  "serverLink": "https://github.com/rafi-ahmmed/Life-Drop-Backend",
+  "liveLink": "https://life-drop-two.vercel.app/"
+},
+
+	{
+		"id": 2,
 		"title": "RentNest",
 		"description": "RentNest is a full-stack property rental management platform designed to connect tenants, landlords, and admins through a seamless rental experience. Users can browse and filter properties, submit rental requests, manage listings, handle approvals, and complete secure online payments.",
 		"image": "https://i.ibb.co/2YmQ8yLR/Screenshot-From-2026-09-27-00-03-11.png",
@@ -35,7 +75,7 @@
 	},
 
 	{
-		"id": 1,
+		"id": 3,
 		"title": "ParcelPro",
 		"description": "ParcelPro is a modern Parcel Management System built with the MERN stack, designed to make parcel booking, delivery assignment, and parcel tracking smooth and efficient.",
 		"image": "https://i.ibb.co.com/ymD3r0fM/Screenshot-From-2026-07-03-12-34-23.png",
@@ -65,63 +105,39 @@
 		"clientLink": "https://github.com/rafi-ahmmed/ParcelPro-Client",
 		"serverLink": "#",
 		"liveLink": "https://parcel-pro-theta.vercel.app/"
-	},
-	{
-		"id": 2,
-		"title": "QueryNest",
-		"description": "A modern Product Recommendation platform that helps users share product-related queries, discover alternative recommendations, and make informed purchasing decisions.",
-		"image": "https://i.ibb.co.com/M5Rcpmfx/Screenshot-From-2026-07-03-12-41-35.png",
-		"type": "Full Stack Project",
-		"tags": [
-			"React.js",
-			"React Router v6",
-			"TailwindCSS",
-			"daisy UI",
-			"Firebase",
-			"MongoDB",
-			"Express.js"
-		],
-		"features": [
-			"Product Query & Recommendation System",
-			"JWT & Firebase Authentication",
-			"Search & Filter Functionality",
-			"Real-Time CRUD Operations",
-			"Fully Responsive Design"
-		],
-		"challenges": "Since it was one of my first full-stack projects, implementing JWT authentication and protecting private routes was challenging. I had to understand how tokens are generated, stored, verified, and how to secure API endpoints.",
-		"futurePlans": "In the future, I plan to enhance this platform by introducing features such as real-time notifications, a rating and voting system for recommendations, and advanced search and filtering options. I also aim to improve user profiles with activity history and personalized insights while optimizing the application's performance and scalability.",
-		"clientLink": "https://github.com/rafi-ahmmed/QueryNest-Client",
-		"serverLink": "#",
-		"liveLink": "https://query-nest-client.vercel.app/"
 	}
+
+
 	
 ]
 
 
-// {
-	// 	"id": 3,
-	// 	"title": "AppNexus",
-	// 	"description": "AppNexus is a clean and responsive client-side web application designed for browsing and managing app data. Built as a part of a frontend, it allows users to explore a collection of apps, search in real-time, and simulate an installation experience using local storage.",
-	// 	"image": "https://i.ibb.co.com/BVVPNNpK/Screenshot-From-2026-07-03-13-02-31.png",
-	// 	"type": "Frontend",
+
+	// {
+	// 	"id": 4,
+	// 	"title": "QueryNest",
+	// 	"description": "A modern Product Recommendation platform that helps users share product-related queries, discover alternative recommendations, and make informed purchasing decisions.",
+	// 	"image": "https://i.ibb.co.com/M5Rcpmfx/Screenshot-From-2026-07-03-12-41-35.png",
+	// 	"type": "Full Stack Project",
 	// 	"tags": [
-	// 		"React",
+	// 		"React.js",
 	// 		"React Router v6",
 	// 		"TailwindCSS",
 	// 		"daisy UI",
-	// 		"React Toastify"
+	// 		"Firebase",
+	// 		"MongoDB",
+	// 		"Express.js"
 	// 	],
 	// 	"features": [
-	// 		"Real-Time Search & Filtering",
-	// 		"Dynamic Sorting in both ascending and descending order",
-	// 		"Simulate app installation and manage installed apps using browser local storage",
-	// 		"Seamless navigation with React Router and active route highlighting",
-	// 		"Recharts: For visualizing app review data through interactive charts",
-	// 		"Fully Responsive Design for desktop, tablet, and mobile devices"
+	// 		"Product Query & Recommendation System",
+	// 		"JWT & Firebase Authentication",
+	// 		"Search & Filter Functionality",
+	// 		"Real-Time CRUD Operations",
+	// 		"Fully Responsive Design"
 	// 	],
-	// 	"challenges": "The biggest challenge was implementing the real-time search and managing installed app data with local storage. Since it was one of my early React projects, understanding state management, data filtering, and browser storage took time.",
-	// 	"futurePlans": "In the future, I plan to expand AppNexus by adding backend integration, user authentication, personalized recommendations, and advanced search and filtering. I also aim to improve performance, accessibility, and overall user experience while making the platform more scalable and feature-rich.",
-	// 	"clientLink": "https://github.com/rafi-ahmmed/AppNexus/tree/main",
-	// 	"serverLink": null,
-	// 	"liveLink": "https://app-nexus-sable.vercel.app/"
+	// 	"challenges": "Since it was one of my first full-stack projects, implementing JWT authentication and protecting private routes was challenging. I had to understand how tokens are generated, stored, verified, and how to secure API endpoints.",
+	// 	"futurePlans": "In the future, I plan to enhance this platform by introducing features such as real-time notifications, a rating and voting system for recommendations, and advanced search and filtering options. I also aim to improve user profiles with activity history and personalized insights while optimizing the application's performance and scalability.",
+	// 	"clientLink": "https://github.com/rafi-ahmmed/QueryNest-Client",
+	// 	"serverLink": "#",
+	// 	"liveLink": "https://query-nest-client.vercel.app/"
 	// }

@@ -1,16 +1,18 @@
 'use client';
+
 import { ReactTyped } from 'react-typed';
 
 const AnimatedIntro = () => {
    return (
-      <h2 className="text-2xl md:text-3xl lg:text-3xl font-extrabold mt-4 mb-6 text-foreground leading-tight">
-         <span>a</span>{' '}
+      <h2 className="mt-2 mb-5 text-xl font-extrabold leading-tight text-foreground md:text-2xl lg:text-3xl">
+         <span className="text-slate-600 dark:text-slate-300">a </span>
          <ReactTyped
-            className="text-amber-500 uppercase"
+            className="text-brand-gradient uppercase tracking-wide"
             strings={[
-               'Frontend Developer',
                'Full Stack Developer',
-               'Web developer',
+               "Backend Developer",
+               'Frontend Developer',
+               'Web Developer',
             ]}
             typeSpeed={60}
             backSpeed={40}

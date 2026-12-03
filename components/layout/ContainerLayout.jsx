@@ -1,19 +1,24 @@
 'use client';
+
 import { motion } from 'motion/react';
-const ContainerLayout = ({ children, bg = '', id = '' }) => {
+
+const ContainerLayout = ({ children, bg = '', id = '', className = '' }) => {
    return (
-      <section id={id} className={`${bg} py-10 md:py-14 lg:py-20  px-6 `}>
+      <section
+         id={id}
+         className={`${bg} px-5 py-12 md:px-6 md:py-16 lg:py-22 ${className}`}
+      >
          <motion.div
-            className="max-w-7xl mx-auto"
-            initial={{ opacity: 0, y: 50 }}
+            className="mx-auto max-w-7xl"
+            initial={{ opacity: 0, y: 32 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{
                once: true,
-               amount: 0.1,
+               amount: 0.08,
             }}
             transition={{
-               duration: 0.8,
-               ease: 'easeOut',
+               duration: 0.65,
+               ease: [0.22, 1, 0.36, 1],
             }}
          >
             {children}
